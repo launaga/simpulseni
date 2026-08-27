@@ -3,11 +3,7 @@
 @tailwind utilities;
 
 @layer base {
-  :root {
-    --font-display: 'Playfair Display', Georgia, serif;
-    --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
-    --font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', monospace;
-  }
+  /* --font-display / --font-sans / --font-mono di-set oleh next/font di app/layout.tsx. */
 
   html { -webkit-text-size-adjust: 100%; }
 

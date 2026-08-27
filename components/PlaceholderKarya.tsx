@@ -17,7 +17,6 @@ export function PlaceholderKarya({
   const b = PALET[(h >>> 3) % PALET.length];
   const warnaB = b === a ? PALET[(h % PALET.length + 1) % PALET.length] : b;
   const sudut = (h % 8) * 45;
-  const id = `grain-${h.toString(16)}`;
 
   const skala = {
     sm: { label: 'text-[0.5rem]', pad: 'p-2.5' },
@@ -36,12 +35,14 @@ export function PlaceholderKarya({
         className="absolute inset-0"
         style={{ background: `linear-gradient(${sudut}deg, ${a} 0%, ${warnaB} 100%)` }}
       />
-      <svg aria-hidden className="absolute inset-0 h-full w-full mix-blend-soft-light opacity-30">
-        <filter id={id}>
-          <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" />
-        </filter>
-        <rect width="100%" height="100%" filter={`url(#${id})`} />
-      </svg>
+      {/* Grain: satu tekstur PNG 64px yang diulang. Sebelumnya feTurbulence per
+          kartu — 17 filter SVG dalam satu direktori membuat rasterisasi berat,
+          terasa persis di ponsel mid-range yang jadi target performa PRD. */}
+      <div
+        aria-hidden
+        className="absolute inset-0 opacity-30 mix-blend-soft-light"
+        style={{ backgroundImage: 'url(/brand/grain.png)', backgroundRepeat: 'repeat' }}
+      />
       <div aria-hidden className="absolute inset-0 bg-ink/35" />
       <div aria-hidden className={`relative flex h-full flex-col justify-between ${skala.pad}`}>
         <span className={`font-mono ${skala.label} uppercase tracking-[0.14em] text-paper/85`}>
