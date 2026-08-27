@@ -1,0 +1,90 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-display: 'Playfair Display', Georgia, serif;
+    --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+    --font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', monospace;
+  }
+
+  html { -webkit-text-size-adjust: 100%; }
+
+  body {
+    @apply bg-paper text-ink font-sans text-body antialiased;
+  }
+
+  ::selection { background: #FFBC00; color: #001E21; }
+
+  :focus-visible {
+    outline: 2px solid #016A74;
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+}
+
+@layer components {
+  .shell { @apply mx-auto w-full max-w-shell px-5 md:px-8; }
+
+  .meta {
+    @apply font-mono text-meta uppercase tracking-[0.12em] text-slate;
+  }
+
+  .rule { @apply border-t border-line; }
+
+  /* Tautan teks: turunan gelap dari palet agar lolos kontras AA. */
+  .tautan {
+    @apply text-teal-deep underline decoration-line underline-offset-4
+           transition-colors hover:text-merah-deep hover:decoration-merah-deep;
+  }
+
+  .tombol {
+    @apply inline-flex items-center gap-2 rounded-card bg-ink px-5 py-3
+           font-mono text-meta uppercase tracking-[0.12em] text-paper
+           transition-colors hover:bg-merah-deep;
+  }
+
+  .tombol-garis {
+    @apply inline-flex items-center gap-2 rounded-card border border-ink px-5 py-3
+           font-mono text-meta uppercase tracking-[0.12em] text-ink
+           transition-colors hover:bg-ink hover:text-paper;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-card border border-line bg-surface
+           px-2.5 py-1 font-mono text-[0.6875rem] uppercase tracking-[0.1em] text-ink;
+  }
+
+  /* Kartu: radius 4px, garis tipis, tanpa shadow berat (Bagian B). */
+  .kartu {
+    @apply block rounded-card border border-line bg-paper transition-colors hover:border-ink;
+  }
+
+  .kartu-gambar { @apply overflow-hidden; }
+  .kartu:hover .kartu-gambar > * { transform: scale(1.03); }
+  .kartu-gambar > * { transition: transform 400ms ease-out; }
+
+  .lompat-konten {
+    @apply sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50
+           focus:rounded-card focus:bg-ink focus:px-4 focus:py-2 focus:text-paper;
+  }
+
+  /* Scroll horizontal: swipe di mobile, tombol prev/next di desktop. */
+  .rel-horizontal {
+    @apply flex snap-x snap-mandatory gap-5 overflow-x-auto pb-4;
+    scrollbar-width: thin;
+  }
+  .rel-horizontal > * { @apply snap-start shrink-0; }
+}
+
+/* Tidak bisa ditawar: prefers-reduced-motion mematikan seluruh transform. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .kartu:hover .kartu-gambar > * { transform: none !important; }
+}

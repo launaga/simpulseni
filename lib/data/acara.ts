@@ -1,0 +1,95 @@
+import type { Acara } from '@/lib/types';
+
+export const majelisJakarta = [
+  'RajutKejut', 'Setali Indonesia', 'Cut and Rescue', 'PannaFoto Institute',
+  'Kelas Pagi Indonesia', 'Girls Pay the Bill', 'Komunitas Paseban', 'TrotoART',
+  'Gudskul Ekosistem', 'Westwew', 'Jakarta Wasted Artists',
+];
+
+const tim = ['taman-ismail-marzuki'];
+
+export const acara: Acara[] = [
+  {
+    id: 'a1', nama: 'Pameran Besar Seni Lukis Indonesia', slug: 'pameran-besar-seni-lukis-indonesia-1974',
+    edisi: 'Edisi pertama', jenis: 'biennale',
+    tahun: 1974, tanggalMulai: null, tanggalSelesai: null,
+    penyelenggara: 'Dewan Kesenian Jakarta', ruang: tim, status: 'arsip',
+    deskripsi:
+      'Digagas DKJ di Taman Ismail Marzuki. Diikuti 83 pelukis; lima lukisan terbaik dipilih. Memicu protes "Desember Hitam" dari seniman muda terhadap konsep estetika mapan.',
+    catatanVerifikasi:
+      'Mayoritas sumber Indonesia dan DKJ menyebut Jakarta Biennale bermula 1974; satu sumber berbahasa Inggris menyebut 1968. Seed ini memakai 1974.',
+  },
+  { id: 'a2', nama: 'Pameran Biennale V', slug: 'pameran-biennale-v-1982', edisi: 'V',
+    jenis: 'biennale', tahun: 1982, tanggalMulai: null, tanggalSelesai: null,
+    penyelenggara: 'Dewan Kesenian Jakarta', ruang: tim, status: 'arsip',
+    deskripsi:
+      'Istilah "biennale" pertama kali dipakai. Komite Seni Rupa DKJ berhenti menjuri dan beralih ke undangan berdasarkan umur, keberlanjutan, dan inovasi.' },
+  { id: 'a3', nama: 'Biennale Seni Lukis Indonesia VI', slug: 'biennale-seni-lukis-indonesia-vi-1984',
+    edisi: 'VI', jenis: 'biennale', tahun: 1984,
+    tanggalMulai: '1984-11-27', tanggalSelesai: '1984-12-06',
+    tema: 'Seni Lukis Indonesia', penyelenggara: 'Dewan Kesenian Jakarta', ruang: tim, status: 'arsip' },
+  { id: 'a4', nama: 'Biennale Seni Lukis Indonesia VII', slug: 'biennale-seni-lukis-indonesia-vii-1987',
+    edisi: 'VII', jenis: 'biennale', tahun: 1987,
+    tanggalMulai: '1987-06-15', tanggalSelesai: '1987-06-30',
+    penyelenggara: 'Dewan Kesenian Jakarta', ruang: tim, status: 'arsip',
+    deskripsi: 'Digelar di Galeri Baru, Taman Ismail Marzuki.' },
+  { id: 'a5', nama: 'Biennale VIII DKJ', slug: 'biennale-viii-dkj-1989', edisi: 'VIII',
+    jenis: 'biennale', tahun: 1989,
+    tanggalMulai: '1989-07-24', tanggalSelesai: '1989-08-24',
+    penyelenggara: 'Dewan Kesenian Jakarta', ruang: tim, status: 'arsip',
+    deskripsi: 'Pameran dan Kompetisi Seni Lukis Indonesia di Ruang Utama Taman Ismail Marzuki.' },
+  { id: 'a6', nama: 'Biennale Seni Rupa Jakarta IX', slug: 'biennale-seni-rupa-jakarta-ix-1993',
+    edisi: 'IX', jenis: 'biennale', tahun: 1993,
+    tanggalMulai: '1993-12-17', tanggalSelesai: '1994-01-17',
+    penyelenggara: 'Dewan Kesenian Jakarta', ruang: tim, status: 'arsip' },
+  { id: 'a7', nama: 'Biennale X Jakarta', slug: 'biennale-x-jakarta-1996', edisi: 'X',
+    jenis: 'biennale', tahun: 1996,
+    tanggalMulai: '1996-11-20', tanggalSelesai: '1996-12-15',
+    penyelenggara: 'Dewan Kesenian Jakarta', ruang: tim, status: 'arsip' },
+  { id: 'a8', nama: 'Jakarta Biennale 2006', slug: 'jakarta-biennale-2006',
+    jenis: 'biennale', tahun: 2006, tanggalMulai: null, tanggalSelesai: null,
+    penyelenggara: 'Dewan Kesenian Jakarta', ruang: [], status: 'arsip',
+    deskripsi: 'Terdiri atas tiga pameran: "Beyond", "Milestone", dan "The Others".' },
+  { id: 'a9', nama: 'Jakarta Biennale XIII: Arena', slug: 'jakarta-biennale-2009-arena',
+    edisi: 'XIII', tema: 'Arena', jenis: 'biennale', tahun: 2009,
+    tanggalMulai: null, tanggalSelesai: null, ruang: [], status: 'arsip',
+    deskripsi:
+      'Edisi berskala internasional pertama; menghadirkan proyek seni dan intervensi artistik di ruang kota.' },
+  { id: 'a10', nama: 'Jakarta Biennale: SIASAT', slug: 'jakarta-biennale-2013-siasat',
+    tema: 'SIASAT', jenis: 'biennale', tahun: 2013,
+    tanggalMulai: null, tanggalSelesai: null, kurator: ['ruangrupa'],
+    ruang: [], status: 'arsip' },
+  { id: 'a11', nama: 'Jakarta Biennale 2015', slug: 'jakarta-biennale-2015',
+    jenis: 'biennale', tahun: 2015, tanggalMulai: null, tanggalSelesai: null,
+    kurator: ['Charles Esche', 'enam kurator muda Indonesia'], ruang: [], status: 'arsip',
+    deskripsi:
+      'Digelar di Gudang Sarinah dengan sekitar 70 seniman dari 19 negara. Mengangkat tiga isu: air, sejarah, dan gender.' },
+  { id: 'a12', nama: 'Jakarta Biennale 2021', slug: 'jakarta-biennale-2021',
+    tema: 'ESOK: Membangun Sejarah Bersama', jenis: 'biennale', tahun: 2021,
+    tanggalMulai: null, tanggalSelesai: null, ruang: [], status: 'arsip' },
+  { id: 'a13', nama: 'Jakarta Biennale 2024', slug: 'jakarta-biennale-2024',
+    jenis: 'biennale', tahun: 2024,
+    tanggalMulai: '2024-10-01', tanggalSelesai: '2024-11-15',
+    penyelenggara: 'Majelis Jakarta — 20 kolektif seni', ruang: tim, status: 'arsip',
+    deskripsi:
+      'Mengusung konsep "Lumbung": 50 hari untuk 50 tahun. Digelar tanpa tema dan tanpa kurator pameran, di Taman Ismail Marzuki serta ruang-ruang alternatif milik kolektif. Program "Topography of Mirror Cities" dikurasi Sandy Hsiu-Chih Lo, menghubungkan Kuala Lumpur, Taipei, Phnom Penh, Bangkok, Jakarta, dan Dhaka.',
+    kurator: ['Sandy Hsiu-Chih Lo (Topography of Mirror Cities)'] },
+
+  // — Acara lain —
+  { id: 'a14', nama: 'JICON — Jakarta International Contemporary Dance Festival',
+    slug: 'jicon', jenis: 'festival', tahun: 2024, tanggalMulai: null, tanggalSelesai: null,
+    penyelenggara: 'Komite Tari Dewan Kesenian Jakarta', ruang: [], status: 'arsip',
+    deskripsi: 'Festival tari kontemporer internasional.' },
+  { id: 'a15', nama: 'Art Jakarta', slug: 'art-jakarta', jenis: 'pameran', tahun: 2022,
+    tanggalMulai: null, tanggalSelesai: null, ruang: [], status: 'arsip',
+    deskripsi: 'Pameran seni tahunan; edisi ke-10 digelar pada 2022, termasuk program "10 for 10".' },
+  { id: 'a16', nama: 'Distrik Seni × Sarinah: Berdikari!', slug: 'distrik-seni-sarinah-berdikari',
+    jenis: 'pameran', tahun: 2022, tanggalMulai: null, tanggalSelesai: null,
+    ruang: [], status: 'arsip', pengisiAcara: ['tromarama'],
+    deskripsi: 'Menampilkan karya Marjin oleh Tromarama di Ruang Garda.' },
+  { id: 'a17', nama: 'Instrumenta: Machine/Magic', slug: 'instrumenta-machine-magic',
+    jenis: 'festival', tahun: 2019, tanggalMulai: null, tanggalSelesai: null,
+    penyelenggara: 'Galeri Nasional Indonesia', ruang: ['galeri-nasional-indonesia'],
+    status: 'arsip', pengisiAcara: ['tromarama'],
+    deskripsi: 'Festival seni media internasional, 2019.' },
+];
