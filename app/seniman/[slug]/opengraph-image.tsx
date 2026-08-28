@@ -21,7 +21,7 @@ export default function OG({ params }: { params: { slug: string } }) {
       <div
         style={{
           width: '100%', height: '100%', display: 'flex', flexDirection: 'column',
-          justifyContent: 'space-between', padding: 72, backgroundColor: '#001E21',
+          justifyContent: 'space-between', padding: 72, backgroundColor: '#001214',
           color: '#FFFFFF', fontFamily: 'sans-serif',
         }}
       >

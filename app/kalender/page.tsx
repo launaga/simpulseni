@@ -15,7 +15,7 @@ export default function HalamanKalender() {
         <div className="shell py-16">
           <p className="meta">Peristiwa</p>
           <h1 className="mt-4 font-display text-h1">Kalender seni</h1>
-          <p className="mt-5 max-w-prose text-body text-slate">
+          <p className="mt-5 max-w-prose text-body text-fg2">
             Acara lampau tidak dihapus. Kalender ini sekaligus arsip peristiwa — itulah
             yang membuat Jakarta Biennale 1974 sampai 2024 bisa ditelusuri di satu tempat.
           </p>

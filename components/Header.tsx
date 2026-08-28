@@ -33,7 +33,7 @@ export function Header() {
   return (
     <header
       className={cx(
-        'sticky top-0 z-40 border-b border-line bg-paper/95 backdrop-blur transition-[padding] duration-300',
+        'sticky top-0 z-40 border-b border-line bg-ink/85 backdrop-blur-md transition-[padding] duration-300',
         menyusut ? 'py-2' : 'py-4',
       )}
     >
@@ -50,10 +50,17 @@ export function Header() {
                 key={n.href} href={n.href}
                 aria-current={aktif ? 'page' : undefined}
                 className={cx(
-                  'font-mono text-meta uppercase tracking-[0.12em] transition-colors',
-                  aktif ? 'text-merah-deep' : 'text-ink hover:text-merah-deep',
+                  'relative font-mono text-meta uppercase tracking-[0.12em] transition-colors',
+                  aktif ? 'text-merah-terang' : 'text-fg hover:text-merah-terang',
                 )}
               >
+                {/* Halaman aktif ditandai simpul, bukan garis bawah. */}
+                {aktif && (
+                  <span
+                    aria-hidden
+                    className="absolute -left-3 top-1/2 h-1.5 w-1.5 -translate-y-1/2 rounded-full bg-merah"
+                  />
+                )}
                 {n.label}
               </Link>
             );
@@ -69,7 +76,7 @@ export function Header() {
             onClick={() => setMenuTerbuka((v) => !v)}
             aria-expanded={menuTerbuka}
             aria-controls="menu-mobile"
-            className="rounded-card border border-ink px-3 py-2 font-mono text-meta uppercase tracking-[0.12em] lg:hidden"
+            className="rounded-kontrol border border-fg px-3 py-2 font-mono text-meta uppercase tracking-[0.12em] transition-colors hover:border-merah hover:text-merah-terang lg:hidden"
           >
             {menuTerbuka ? 'Tutup' : 'Menu'}
           </button>
@@ -80,8 +87,8 @@ export function Header() {
         <nav id="menu-mobile" aria-label="Navigasi mobile" className="shell mt-4 lg:hidden">
           <ul className="rule grid gap-1 pt-4">
             {[...NAV, { href: '/cari', label: 'Cari' }, { href: '/kontribusi', label: 'Kontribusi Arsip' }].map((n) => (
-              <li key={n.href}>
-                <Link href={n.href} className="block py-2 font-display text-2xl">
+              <li key={n.href} className="border-b border-line last:border-0">
+                <Link href={n.href} className="block py-3 font-display text-2xl tracking-[-0.02em] transition-colors hover:text-merah-terang">
                   {n.label}
                 </Link>
               </li>

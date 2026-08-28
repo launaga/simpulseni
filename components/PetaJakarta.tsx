@@ -43,9 +43,9 @@ export function PetaJakarta({ jumlah }: { jumlah: Record<Wilayah, number> }) {
                 onMouseLeave={() => setAktif(null)}
                 onFocus={() => setAktif(w)}
                 onBlur={() => setAktif(null)}
-                fill={disorot ? '#EB3B39' : kosong ? '#F4F7F7' : '#0198A6'}
+                fill={disorot ? '#EB3B39' : kosong ? '#0C3236' : '#0198A6'}
                 fillOpacity={disorot ? 1 : kosong ? 1 : 0.15 + Math.min(jumlah[w], 10) * 0.07}
-                stroke="#001E21"
+                stroke="#001214"
                 strokeWidth={disorot ? 2.5 : 1}
                 className="cursor-pointer transition-all duration-200"
                 aria-label={`${labelWilayah[w]}: ${jumlah[w]} ruang seni`}
@@ -63,17 +63,17 @@ export function PetaJakarta({ jumlah }: { jumlah: Record<Wilayah, number> }) {
                 href={`/ruang/${w}`}
                 onMouseEnter={() => setAktif(w)}
                 onMouseLeave={() => setAktif(null)}
-                className="flex items-baseline justify-between gap-4 border-b border-line py-4 transition-colors hover:bg-surface"
+                className="flex items-baseline justify-between gap-4 border-b border-line py-4 transition-colors hover:bg-panel"
               >
                 <span className="font-display text-h2">{labelWilayah[w]}</span>
-                <span className={`font-mono text-meta uppercase tracking-[0.12em] ${jumlah[w] === 0 ? 'text-merah-deep' : 'text-slate'}`}>
+                <span className={`font-mono text-meta uppercase tracking-[0.12em] ${jumlah[w] === 0 ? 'text-merah-terang' : 'text-fg2'}`}>
                   {jumlah[w]} ruang
                 </span>
               </Link>
             </li>
           ))}
         </ul>
-        <p className="mt-6 text-sm leading-relaxed text-slate">
+        <p className="mt-6 text-sm leading-relaxed text-fg2">
           Ketimpangan antar wilayah ditampilkan apa adanya. Pusat dan Selatan padat,
           Timur nyaris kosong — itu temuan, bukan data yang kurang.{' '}
           <Link href="/artikel/peta-ruang-seni-jakarta" className="tautan">Baca telaahnya</Link>.

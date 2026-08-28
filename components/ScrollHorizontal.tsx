@@ -65,14 +65,14 @@ export function ScrollHorizontal({
         <div className="flex gap-2">
           <button
             type="button" onClick={() => geser(-1)} disabled={diAwal}
-            className="rounded-card border border-line px-3 py-2 text-ink transition-colors hover:border-ink disabled:opacity-30"
+            className="rounded-card border border-line px-3 py-2 text-fg transition-colors hover:border-fg disabled:opacity-30"
             aria-label={`Geser ${label} ke kiri`}
           >
             ←
           </button>
           <button
             type="button" onClick={() => geser(1)} disabled={diAkhir}
-            className="rounded-card border border-line px-3 py-2 text-ink transition-colors hover:border-ink disabled:opacity-30"
+            className="rounded-card border border-line px-3 py-2 text-fg transition-colors hover:border-fg disabled:opacity-30"
             aria-label={`Geser ${label} ke kanan`}
           >
             →

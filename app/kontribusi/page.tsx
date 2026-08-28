@@ -13,7 +13,7 @@ export default function HalamanKontribusi() {
         <div className="shell py-16">
           <p className="meta">Ikut serta</p>
           <h1 className="mt-4 font-display text-h1">Kontribusi arsip</h1>
-          <p className="mt-5 max-w-prose text-body text-slate">
+          <p className="mt-5 max-w-prose text-body text-fg2">
             Arsip ini tumbuh dari materi yang diserahkan seniman, kolektif, dan lembaga —
             bukan dari kerja staf saja. Halaman profil yang dihasilkan adalah milikmu untuk
             dikirim ke kurator.

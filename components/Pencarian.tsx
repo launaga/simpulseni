@@ -16,12 +16,12 @@ export function Pencarian() {
 
   return (
     <div className="shell py-12">
-      <label htmlFor="q" className="meta text-ink">Cari di arsip</label>
+      <label htmlFor="q" className="meta text-fg">Cari di arsip</label>
       <input
         id="q" type="search" defaultValue={q} autoFocus
         onChange={(e) => set('q', e.target.value)}
         placeholder="Nama seniman, judul karya, acara, ruang…"
-        className="mt-4 w-full border-b-2 border-ink bg-transparent pb-4 font-display text-h1 outline-none placeholder:text-line"
+        className="mt-4 w-full border-b-2 border-fg bg-transparent pb-4 font-display text-h1 outline-none placeholder:text-line"
       />
 
       <p className="meta mt-6" role="status" aria-live="polite">
@@ -31,21 +31,21 @@ export function Pencarian() {
       {q.trim() && hasil.length === 0 && (
         <div className="mt-12 max-w-prose">
           <h2 className="font-display text-h2">Tidak ada hasil — tapi ini bukan jalan buntu.</h2>
-          <p className="mt-4 text-body text-slate">
+          <p className="mt-4 text-body text-fg2">
             Coba ejaan lain, atau mulai dari kategori dan koleksi berikut.
           </p>
           <div className="mt-8">
-            <h3 className="meta text-ink">Kategori</h3>
+            <h3 className="meta text-fg">Kategori</h3>
             <ul className="mt-3 flex flex-wrap gap-2">
               {kategori.map((k) => (
                 <li key={k.slug}>
-                  <Link href={`/kategori/${k.slug}`} className="chip hover:border-ink">{k.nama}</Link>
+                  <Link href={`/kategori/${k.slug}`} className="chip hover:border-fg">{k.nama}</Link>
                 </li>
               ))}
             </ul>
           </div>
           <div className="mt-8">
-            <h3 className="meta text-ink">Koleksi tematik</h3>
+            <h3 className="meta text-fg">Koleksi tematik</h3>
             <ul className="mt-3 space-y-2">
               {koleksi.map((c) => (
                 <li key={c.slug}><Link href={`/koleksi/${c.slug}`} className="tautan">{c.judul}</Link></li>
@@ -57,15 +57,15 @@ export function Pencarian() {
 
       {kelompok.map(([tipe, isi]) => (
         <section key={tipe} className="mt-12" aria-labelledby={`grup-${tipe}`}>
-          <h2 id={`grup-${tipe}`} className="meta text-ink">
-            {labelTipe[tipe]} <span className="text-slate">({isi.length})</span>
+          <h2 id={`grup-${tipe}`} className="meta text-fg">
+            {labelTipe[tipe]} <span className="text-fg2">({isi.length})</span>
           </h2>
           <ul className="mt-3 border-t border-line">
             {isi.map((h) => (
               <li key={h.href} className="border-b border-line">
-                <Link href={h.href} className="flex flex-wrap items-baseline justify-between gap-3 py-3 hover:bg-surface">
+                <Link href={h.href} className="flex flex-wrap items-baseline justify-between gap-3 py-3 hover:bg-panel">
                   <span className="text-body">{h.judul}</span>
-                  {h.keterangan && <span className="font-mono text-sm text-slate">{h.keterangan}</span>}
+                  {h.keterangan && <span className="font-mono text-sm text-fg2">{h.keterangan}</span>}
                 </Link>
               </li>
             ))}

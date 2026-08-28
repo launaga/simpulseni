@@ -49,7 +49,7 @@ export function GrupFilter({
 }) {
   return (
     <fieldset className="border-t border-line pt-5">
-      <legend className="meta text-ink">{judul}</legend>
+      <legend className="meta text-fg">{judul}</legend>
       <div className="mt-3 space-y-1.5">
         {opsi.map((o) => (
           <label key={o.nilai} className="flex cursor-pointer items-center gap-2.5 text-sm">
@@ -60,7 +60,7 @@ export function GrupFilter({
               className="h-4 w-4 shrink-0 accent-[#EB3B39]"
             />
             <span className="flex-1">{o.label}</span>
-            {o.jumlah !== undefined && <span className="font-mono text-xs text-slate">{o.jumlah}</span>}
+            {o.jumlah !== undefined && <span className="font-mono text-xs text-fg2">{o.jumlah}</span>}
           </label>
         ))}
       </div>
@@ -84,14 +84,14 @@ export function ChipAktif({
           key={`${c.kunci}-${c.nilai}`}
           type="button"
           onClick={() => onHapus(c.kunci, c.nilai)}
-          className="chip transition-colors hover:border-merah hover:text-merah-deep"
+          className="chip transition-colors hover:border-merah hover:text-merah-terang"
           aria-label={`Hapus filter ${c.label}`}
         >
           {c.label}
           <span aria-hidden>×</span>
         </button>
       ))}
-      <button type="button" onClick={onBersihkan} className="meta underline underline-offset-4 hover:text-merah-deep">
+      <button type="button" onClick={onBersihkan} className="meta underline underline-offset-4 hover:text-merah-terang">
         Bersihkan semua
       </button>
     </div>
@@ -109,7 +109,7 @@ export function TogglePandangan({
           aria-pressed={pandangan === v}
           className={cx(
             'px-4 py-2 font-mono text-meta uppercase tracking-[0.12em] transition-colors',
-            pandangan === v ? 'bg-ink text-paper' : 'text-ink hover:bg-surface',
+            pandangan === v ? 'bg-fg text-ink' : 'text-fg hover:bg-panel',
           )}
         >
           {v}
@@ -142,7 +142,7 @@ export function RailFilter({ children }: { children: ReactNode }) {
           <div className="absolute inset-0 bg-ink/40" onClick={() => setTerbuka(false)} aria-hidden />
           <div
             role="dialog" aria-modal="true" aria-label="Filter"
-            className="absolute inset-x-0 bottom-0 max-h-[80vh] overflow-y-auto rounded-t-2xl bg-paper p-6"
+            className="absolute inset-x-0 bottom-0 max-h-[80vh] overflow-y-auto rounded-t-2xl bg-panel p-6"
           >
             <div className="mb-5 flex items-center justify-between">
               <h2 className="font-display text-h2">Filter</h2>

@@ -46,7 +46,7 @@ export default function DetailAcara({ params }: { params: { slug: string } }) {
       <header className="border-b border-line">
         <div className="shell py-16">
           <nav aria-label="Remah roti" className="meta">
-            <Link href="/kalender" className="hover:text-merah-deep">Kalender</Link>
+            <Link href="/kalender" className="hover:text-merah-terang">Kalender</Link>
             <span aria-hidden className="mx-2">/</span>
             <span>{a.tahun}</span>
           </nav>
@@ -60,7 +60,7 @@ export default function DetailAcara({ params }: { params: { slug: string } }) {
           </Reveal>
           {a.tema && (
             <Reveal delay={0.1}>
-              <p className="mt-4 font-display text-h2 italic text-slate">{a.tema}</p>
+              <p className="mt-4 font-display text-h2 italic text-fg2">{a.tema}</p>
             </Reveal>
           )}
         </div>
@@ -71,15 +71,15 @@ export default function DetailAcara({ params }: { params: { slug: string } }) {
           {a.deskripsi && <p className="max-w-prose text-body">{a.deskripsi}</p>}
 
           {a.catatanVerifikasi && (
-            <div className="mt-8 rounded-card border-l-2 border-merah bg-merah/5 p-5">
-              <p className="meta text-ink">Konflik antar sumber</p>
-              <p className="mt-2 max-w-prose text-sm leading-relaxed text-slate">{a.catatanVerifikasi}</p>
+            <div className="mt-8 rounded-card border-l-2 border-merah bg-merah/10 p-5">
+              <p className="meta text-fg">Konflik antar sumber</p>
+              <p className="mt-2 max-w-prose text-sm leading-relaxed text-fg2">{a.catatanVerifikasi}</p>
             </div>
           )}
 
           {a.slug === 'jakarta-biennale-2024' && (
             <section className="mt-10" aria-labelledby="majelis">
-              <h2 id="majelis" className="meta text-ink">Kolektif dalam Majelis Jakarta (tercatat)</h2>
+              <h2 id="majelis" className="meta text-fg">Kolektif dalam Majelis Jakarta (tercatat)</h2>
               <ul className="mt-4 flex flex-wrap gap-2">
                 {majelisJakarta.map((m) => <li key={m} className="chip">{m}</li>)}
               </ul>
@@ -88,7 +88,7 @@ export default function DetailAcara({ params }: { params: { slug: string } }) {
 
           {pengisi.length > 0 && (
             <section className="mt-10" aria-labelledby="pengisi">
-              <h2 id="pengisi" className="meta text-ink">Pengisi acara</h2>
+              <h2 id="pengisi" className="meta text-fg">Pengisi acara</h2>
               <ul className="mt-4 space-y-2">
                 {pengisi.map((s) => (
                   <li key={s.slug}><Link href={`/seniman/${s.slug}`} className="tautan">{s.nama}</Link></li>
@@ -110,13 +110,13 @@ export default function DetailAcara({ params }: { params: { slug: string } }) {
               <div key={label} className="grid grid-cols-[8rem_1fr] gap-4 border-b border-line py-3">
                 <dt className="meta">{label}</dt>
                 <dd className="font-mono text-sm">
-                  {nilai || <span className="text-slate">Belum tercatat</span>}
+                  {nilai || <span className="text-fg2">Belum tercatat</span>}
                 </dd>
               </div>
             ))}
           </dl>
 
-          <h2 className="meta mt-8 text-ink">Ruang</h2>
+          <h2 className="meta mt-8 text-fg">Ruang</h2>
           {ruang.length > 0 ? (
             <ul className="mt-3 space-y-2">
               {ruang.map((r) => (
@@ -126,24 +126,24 @@ export default function DetailAcara({ params }: { params: { slug: string } }) {
               ))}
             </ul>
           ) : (
-            <p className="mt-3 text-sm text-slate">
+            <p className="mt-3 text-sm text-fg2">
               Ruang penyelenggaraan belum tercatat di arsip.
             </p>
           )}
 
           {a.vendor && a.vendor.length > 0 && (
             <>
-              <h2 className="meta mt-8 text-ink">Vendor</h2>
+              <h2 className="meta mt-8 text-fg">Vendor</h2>
               <ul className="mt-3 space-y-1 font-mono text-sm">
                 {a.vendor.map((v) => (
-                  <li key={v.nama}>{v.nama} <span className="text-slate">· {v.peran}</span></li>
+                  <li key={v.nama}>{v.nama} <span className="text-fg2">· {v.peran}</span></li>
                 ))}
               </ul>
             </>
           )}
 
-          <h2 className="meta mt-8 text-ink">Dokumentasi pasca-acara</h2>
-          <p className="mt-3 text-sm text-slate">
+          <h2 className="meta mt-8 text-fg">Dokumentasi pasca-acara</h2>
+          <p className="mt-3 text-sm text-fg2">
             {a.dokumentasi?.length
               ? `${a.dokumentasi.length} berkas`
               : 'Belum ada dokumentasi yang diserahkan ke arsip.'}

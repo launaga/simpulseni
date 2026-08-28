@@ -48,12 +48,12 @@ export function DirektoriSeniman({ seniman }: { seniman: Seniman[] }) {
     <div className="shell grid gap-10 py-12 lg:grid-cols-[240px_1fr]">
       <RailFilter>
         <div>
-          <label htmlFor="q-seniman" className="meta text-ink">Nama</label>
+          <label htmlFor="q-seniman" className="meta text-fg">Nama</label>
           <input
             id="q-seniman" type="search" defaultValue={q}
             onChange={(e) => set('q', e.target.value)}
             placeholder="Cari nama atau alias"
-            className="mt-3 w-full rounded-card border border-line bg-paper px-3 py-2 text-sm"
+            className="mt-3 w-full rounded-card border border-line bg-panel px-3 py-2 text-sm"
           />
         </div>
         <GrupFilter
@@ -73,7 +73,7 @@ export function DirektoriSeniman({ seniman }: { seniman: Seniman[] }) {
             <label htmlFor="sort-seniman" className="meta">Urutkan</label>
             <select
               id="sort-seniman" value={sort} onChange={(e) => set('sort', e.target.value)}
-              className="rounded-card border border-line bg-paper px-3 py-2 font-mono text-meta uppercase tracking-[0.12em]"
+              className="rounded-card border border-line bg-panel px-3 py-2 font-mono text-meta uppercase tracking-[0.12em]"
             >
               <option value="az">A–Z</option>
               <option value="kronologis">Kronologis</option>
@@ -86,7 +86,7 @@ export function DirektoriSeniman({ seniman }: { seniman: Seniman[] }) {
         <div className="mb-6"><ChipAktif chips={chips} onHapus={toggle} onBersihkan={bersihkan} /></div>
 
         {hasil.length === 0 ? (
-          <p className="rounded-card border border-dashed border-line p-8 text-body text-slate">
+          <p className="rounded-card border border-dashed border-line p-8 text-body text-fg2">
             Tidak ada entri yang cocok. Longgarkan filter, atau{' '}
             <Link href="/cari" className="tautan">cari di seluruh arsip</Link>.
           </p>
@@ -95,7 +95,7 @@ export function DirektoriSeniman({ seniman }: { seniman: Seniman[] }) {
             <table className="w-full border-collapse text-left font-mono text-sm">
               <caption className="sr-only">Direktori seniman</caption>
               <thead>
-                <tr className="border-b border-ink">
+                <tr className="border-b border-fg">
                   <th scope="col" className="py-2.5 pr-4 text-meta uppercase tracking-[0.12em]">Nama</th>
                   <th scope="col" className="py-2.5 pr-4 text-meta uppercase tracking-[0.12em]">Tipe</th>
                   <th scope="col" className="py-2.5 pr-4 text-meta uppercase tracking-[0.12em]">Lahir</th>
@@ -105,14 +105,14 @@ export function DirektoriSeniman({ seniman }: { seniman: Seniman[] }) {
               </thead>
               <tbody>
                 {hasil.map((s) => (
-                  <tr key={s.slug} className="border-b border-line hover:bg-surface">
+                  <tr key={s.slug} className="border-b border-line hover:bg-panel">
                     <td className="py-2.5 pr-4">
                       <Link href={`/seniman/${s.slug}`} className="tautan">{s.nama}</Link>
                     </td>
-                    <td className="py-2.5 pr-4 capitalize text-slate">{s.tipe}</td>
-                    <td className="py-2.5 pr-4 text-slate">{s.tahunLahir ?? '—'}</td>
-                    <td className="py-2.5 pr-4 text-slate">{s.kotaBasis ?? '—'}</td>
-                    <td className="py-2.5 text-slate">{s.disiplin.join(', ')}</td>
+                    <td className="py-2.5 pr-4 capitalize text-fg2">{s.tipe}</td>
+                    <td className="py-2.5 pr-4 text-fg2">{s.tahunLahir ?? '—'}</td>
+                    <td className="py-2.5 pr-4 text-fg2">{s.kotaBasis ?? '—'}</td>
+                    <td className="py-2.5 text-fg2">{s.disiplin.join(', ')}</td>
                   </tr>
                 ))}
               </tbody>

@@ -15,7 +15,7 @@ export default function HalamanKarya() {
         <div className="shell py-16">
           <p className="meta">Mode arsip</p>
           <h1 className="mt-4 font-display text-h1">Direktori karya</h1>
-          <p className="mt-5 max-w-prose text-body text-slate">
+          <p className="mt-5 max-w-prose text-body text-fg2">
             Toggle grid dan tabel, filter status dokumentasi, sort kronologis —
             perkakas yang dibutuhkan peneliti, bukan pengunjung galeri.
           </p>

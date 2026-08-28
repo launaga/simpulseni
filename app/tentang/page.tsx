@@ -76,8 +76,8 @@ export default function HalamanTentang() {
             </li>
           </ul>
 
-          <div className="mt-10 rounded-card border-l-2 border-merah bg-merah/5 p-6">
-            <p className="meta text-ink">Status proyek</p>
+          <div className="mt-10 rounded-card border-l-2 border-merah bg-merah/10 p-6">
+            <p className="meta text-fg">Status proyek</p>
             <p className="mt-3 text-body">
               <strong>Konsep spekulatif.</strong> Tidak berafiliasi dengan Dewan Kesenian
               Jakarta. DKJ adalah lembaga nyata; situs ini bukan produk atau proyek mereka.
@@ -86,7 +86,7 @@ export default function HalamanTentang() {
         </div>
 
         <aside>
-          <h2 className="meta text-ink">Isi arsip</h2>
+          <h2 className="meta text-fg">Isi arsip</h2>
           <dl className="mt-4 border-t border-line">
             {[
               ['Seniman & kolektif', a.seniman],
@@ -95,12 +95,12 @@ export default function HalamanTentang() {
               ['Ruang seni', a.ruang],
             ].map(([l, n]) => (
               <div key={l as string} className="flex items-baseline justify-between border-b border-line py-3">
-                <dt className="text-sm text-slate">{l}</dt>
+                <dt className="text-sm text-fg2">{l}</dt>
                 <dd className="font-display text-2xl">{n}</dd>
               </div>
             ))}
           </dl>
-          <p className="mt-6 text-sm leading-relaxed text-slate">
+          <p className="mt-6 text-sm leading-relaxed text-fg2">
             Seluruh {a.karya} karya berstatus dokumentasi belum tersedia — lisensi
             reproduksinya belum diverifikasi.
           </p>

@@ -34,7 +34,7 @@ export default function DetailArtikel({ params }: { params: { slug: string } }) 
       <header className="border-b border-line">
         <div className="shell py-16">
           <nav aria-label="Remah roti" className="meta">
-            <Link href="/artikel" className="hover:text-merah-deep">Artikel</Link>
+            <Link href="/artikel" className="hover:text-merah-terang">Artikel</Link>
           </nav>
           <h1 className="mt-6 max-w-[22ch] font-display text-display">{p.judul}</h1>
           <p className="meta mt-8">
@@ -45,13 +45,13 @@ export default function DetailArtikel({ params }: { params: { slug: string } }) 
 
       <div className="shell grid gap-14 py-14 lg:grid-cols-[minmax(0,68ch)_1fr]">
         <div>
-          <p className="font-display text-h2 leading-snug text-ink">{p.ringkasan}</p>
+          <p className="font-display text-h2 leading-snug text-fg">{p.ringkasan}</p>
           <div className="mt-10 space-y-6">
             {p.isi.map((paragraf, i) => (
               <p key={i} className="max-w-prose text-body">{paragraf}</p>
             ))}
           </div>
-          <p className="mt-12 rounded-card border border-dashed border-line bg-surface p-5 text-sm leading-relaxed text-slate">
+          <p className="mt-12 rounded-card border border-dashed border-line bg-panel2 p-5 text-sm leading-relaxed text-fg2">
             Catatan: teks ini adalah copy penempatan untuk konsep spekulatif, disusun dari
             entri faktual di arsip. Dalam proyek nyata, bagian ini ditulis kurator.
           </p>
@@ -60,7 +60,7 @@ export default function DetailArtikel({ params }: { params: { slug: string } }) 
         <aside className="lg:sticky lg:top-28 lg:self-start">
           {seniman.length > 0 && (
             <section className="border-t border-line pt-5">
-              <h2 className="meta text-ink">Seniman terkait</h2>
+              <h2 className="meta text-fg">Seniman terkait</h2>
               <ul className="mt-3 space-y-2">
                 {seniman.map((s) => (
                   <li key={s.slug}><Link href={`/seniman/${s.slug}`} className="tautan">{s.nama}</Link></li>
@@ -70,7 +70,7 @@ export default function DetailArtikel({ params }: { params: { slug: string } }) 
           )}
           {karya.length > 0 && (
             <section className="mt-8 border-t border-line pt-5">
-              <h2 className="meta text-ink">Karya terkait</h2>
+              <h2 className="meta text-fg">Karya terkait</h2>
               <ul className="mt-3 space-y-2">
                 {karya.map((w) => (
                   <li key={w.slug}><Link href={`/karya/${w.slug}`} className="tautan">{w.judul}</Link></li>
@@ -80,7 +80,7 @@ export default function DetailArtikel({ params }: { params: { slug: string } }) 
           )}
           {acaraTerkait.length > 0 && (
             <section className="mt-8 border-t border-line pt-5">
-              <h2 className="meta text-ink">Peristiwa terkait</h2>
+              <h2 className="meta text-fg">Peristiwa terkait</h2>
               <ul className="mt-3 space-y-2">
                 {acaraTerkait.map((a) => (
                   <li key={a!.slug}><Link href={`/kalender/${a!.slug}`} className="tautan">{a!.nama}</Link></li>

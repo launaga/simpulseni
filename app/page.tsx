@@ -1,11 +1,29 @@
 import Link from 'next/link';
 import { Reveal } from '@/components/Reveal';
 import { Parallax } from '@/components/Parallax';
+import { JaringSimpul } from '@/components/JaringSimpul';
 import { HitungNaik } from '@/components/HitungNaik';
 import { ScrollHorizontal } from '@/components/ScrollHorizontal';
 import { KartuAcara, KartuArtikel, KartuSeniman } from '@/components/Kartu';
 import { artikel, kategori, koleksi, senimanSorotan } from '@/lib/data';
 import { acaraTerurut, angkaArsip, senimanDari } from '@/lib/queries';
+
+/** Kepala bagian: cincin simpul, label mono, judul display. */
+function KepalaBagian({
+  label, judul, id, anak,
+}: { label: string; judul: string; id: string; anak?: React.ReactNode }) {
+  return (
+    <Reveal>
+      <div className="mb-12 flex flex-wrap items-end justify-between gap-6 border-t border-line pt-6">
+        <div>
+          <p className="simpul meta">{label}</p>
+          <h2 id={id} className="mt-4 font-display text-h1">{judul}</h2>
+        </div>
+        {anak}
+      </div>
+    </Reveal>
+  );
+}
 
 export default function Beranda() {
   const angka = angkaArsip();
@@ -17,38 +35,35 @@ export default function Beranda() {
     <>
       {/* 1. Hero — satu pernyataan kuratorial, bukan carousel. */}
       <section className="relative overflow-hidden border-b border-line">
-        <Parallax className="absolute inset-0 -z-10">
-          {/* Lapis atmosferik prosedural — tidak meniru karya siapa pun (§4.2). */}
-          <div
-            aria-hidden
-            className="h-[120%] w-full"
-            style={{
-              background:
-                'radial-gradient(1100px 520px at 78% 10%, rgba(1,152,166,0.16), transparent 62%),' +
-                'radial-gradient(820px 480px at 8% 92%, rgba(235,59,57,0.14), transparent 60%),' +
-                'linear-gradient(180deg, #FFFFFF 0%, #F4F7F7 100%)',
-            }}
-          />
+        <Parallax className="pointer-events-none absolute inset-0 -z-10">
+          {/* Struktur arsip digambar apa adanya: node yang bertaut (§4.2 — tidak meniru karya siapa pun). */}
+          <JaringSimpul className="h-[120%] w-full opacity-70" />
         </Parallax>
 
-        <div className="shell py-24 md:py-36">
+        <div className="shell pb-20 pt-24 md:pb-28 md:pt-36">
           <Reveal>
-            <p className="meta">Arsip & panggung digital kesenian Jakarta</p>
+            <p className="simpul meta">Arsip &amp; panggung digital kesenian Jakarta</p>
           </Reveal>
           <Reveal delay={0.06}>
-            <h1 className="mt-7 max-w-[19ch] font-display text-display">
-              Kesenian Jakarta belum pernah dicatat di <span className="text-merah">satu tempat</span>.
+            <h1 className="mt-8 max-w-[16ch] font-display text-display">
+              Kesenian Jakarta belum pernah dicatat di{' '}
+              <span className="relative whitespace-nowrap text-merah">
+                satu tempat
+                {/* Benang yang mengikat frasa kuncinya — simpul, harfiah. */}
+                <span aria-hidden className="absolute -bottom-1 left-0 h-[3px] w-full bg-merah" />
+              </span>
+              .
             </h1>
           </Reveal>
           <Reveal delay={0.12}>
-            <p className="mt-8 max-w-prose text-body text-slate">
+            <p className="mt-10 max-w-prose text-body text-fg2">
               Simpul Seni mendokumentasikan karya, seniman, peristiwa, dan ruang —
               sekaligus memberi seniman halaman yang layak dikirim ke kurator.
               Arsipnya belum lengkap. Itulah persis alasannya ada.
             </p>
           </Reveal>
           <Reveal delay={0.18}>
-            <div className="mt-11 flex flex-wrap gap-3">
+            <div className="mt-12 flex flex-wrap gap-3">
               <Link href="/seniman" className="tombol">Mulai dari seniman</Link>
               <Link href="/kontribusi" className="tombol-garis">Serahkan materi arsip</Link>
             </div>
@@ -56,10 +71,10 @@ export default function Beranda() {
         </div>
       </section>
 
-      {/* 2. Angka arsip — hitung naik sekali. */}
+      {/* 2. Angka arsip — empat simpul di atas satu benang. */}
       <section className="border-b border-line" aria-labelledby="angka-arsip">
         <h2 id="angka-arsip" className="sr-only">Angka arsip</h2>
-        <div className="shell grid grid-cols-2 gap-y-10 py-14 md:grid-cols-4">
+        <div className="shell grid grid-cols-2 gap-y-12 py-16 md:grid-cols-4 md:gap-x-8">
           {[
             { n: angka.seniman, l: 'Seniman & kolektif', h: '/seniman' },
             { n: angka.karya, l: 'Karya tercatat', h: '/karya' },
@@ -67,11 +82,11 @@ export default function Beranda() {
             { n: angka.ruang, l: 'Ruang seni', h: '/ruang' },
           ].map((a, i) => (
             <Reveal key={a.l} delay={i * 0.06}>
-              <Link href={a.h} className="group block">
-                <p className="font-display text-h1 text-ink group-hover:text-merah-deep">
+              <Link href={a.h} className="group block md:border-l md:border-line md:pl-6">
+                <p className="font-display text-h1 tabular-nums text-fg transition-colors group-hover:text-merah-terang">
                   <HitungNaik nilai={a.n} />
                 </p>
-                <p className="meta mt-2">{a.l}</p>
+                <p className="meta mt-3">{a.l}</p>
               </Link>
             </Reveal>
           ))}
@@ -79,44 +94,38 @@ export default function Beranda() {
       </section>
 
       {/* 3. Showcase kategori — scroll horizontal. */}
-      <section className="shell py-20" aria-labelledby="kategori">
-        <Reveal>
-          <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
-            <div>
-              <p className="meta">Jelajah</p>
-              <h2 id="kategori" className="mt-3 font-display text-h1">Lima kategori</h2>
-            </div>
-            <p className="max-w-sm text-sm leading-relaxed text-slate">
+      <section className="shell py-24" aria-labelledby="kategori">
+        <KepalaBagian
+          id="kategori" label="Jelajah" judul="Lima kategori"
+          anak={
+            <p className="max-w-sm text-sm leading-relaxed text-fg2">
               Struktur kategori mengikuti cara ekosistem Jakarta bekerja, bukan cara
               museum Barat mengelompokkan koleksi.
             </p>
-          </div>
-        </Reveal>
+          }
+        />
 
         <ScrollHorizontal label="Showcase kategori">
           {kategori.map((k) => (
-            <Link key={k.slug} href={`/kategori/${k.slug}`} className="kartu group h-full p-6">
-              <p className="meta text-teal-deep">{String(k.urutan).padStart(2, '0')}</p>
-              <h3 className="mt-4 font-display text-h2 group-hover:text-merah-deep">{k.nama}</h3>
-              <p className="mt-4 text-sm leading-relaxed text-slate">{k.deskripsi}</p>
-              <p className="meta mt-6">{k.subkategori.map((s) => s.nama).join(' · ')}</p>
+            <Link key={k.slug} href={`/kategori/${k.slug}`} className="kartu group h-full p-7">
+              <p className="font-mono text-[2.5rem] leading-none text-line transition-colors group-hover:text-merah">
+                {String(k.urutan).padStart(2, '0')}
+              </p>
+              <h3 className="mt-6 font-display text-h2 transition-colors group-hover:text-merah-terang">{k.nama}</h3>
+              <p className="mt-4 text-sm leading-relaxed text-fg2">{k.deskripsi}</p>
+              <p className="meta mt-7">{k.subkategori.map((s) => s.nama).join(' · ')}</p>
             </Link>
           ))}
         </ScrollHorizontal>
       </section>
 
       {/* 4. Seniman dalam sorotan — sampul majalah, bukan thumbnail. */}
-      <section className="border-y border-line bg-surface py-20" aria-labelledby="sorotan">
+      <section className="border-y border-line bg-panel2 py-24" aria-labelledby="sorotan">
         <div className="shell">
-          <Reveal>
-            <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
-              <div>
-                <p className="meta">Panggung</p>
-                <h2 id="sorotan" className="mt-3 font-display text-h1">Seniman dalam sorotan</h2>
-              </div>
-              <Link href="/seniman" className="tombol-garis">Semua seniman</Link>
-            </div>
-          </Reveal>
+          <KepalaBagian
+            id="sorotan" label="Panggung" judul="Seniman dalam sorotan"
+            anak={<Link href="/seniman" className="tombol-garis">Semua seniman</Link>}
+          />
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {sorotan.map((s, i) => (
               <Reveal key={s.slug} delay={i * 0.06}>
@@ -128,23 +137,32 @@ export default function Beranda() {
       </section>
 
       {/* 5. Koleksi tematik — asimetris besar-kecil-kecil. */}
-      <section className="shell py-20" aria-labelledby="koleksi">
-        <Reveal>
-          <p className="meta">Naratif kuratorial</p>
-          <h2 id="koleksi" className="mt-3 font-display text-h1">Koleksi tematik</h2>
-        </Reveal>
-        <div className="mt-10 grid gap-6 lg:grid-cols-3">
-          {koleksi.map((c, i) => (
-            <Reveal key={c.slug} delay={i * 0.06} className={i === 0 ? 'lg:row-span-2' : undefined}>
-              <Link href={`/koleksi/${c.slug}`} className="kartu group flex h-full flex-col p-6 md:p-8">
-                <p className="meta text-teal-deep">Koleksi {String(i + 1).padStart(2, '0')}</p>
-                <h3 className={`mt-4 font-display leading-tight group-hover:text-merah-deep ${i === 0 ? 'text-h1' : 'text-h2'}`}>
+      <section className="shell py-24" aria-labelledby="koleksi">
+        <KepalaBagian id="koleksi" label="Naratif kuratorial" judul="Koleksi tematik" />
+        <div className="grid gap-6 lg:grid-cols-[1.35fr_1fr] lg:items-stretch">
+          <Reveal className="lg:row-span-2">
+            <Link href={`/koleksi/${koleksi[0].slug}`} className="kartu group flex h-full flex-col p-7 md:p-9">
+              <p className="meta text-teal-terang">Koleksi 01</p>
+              <h3 className="mt-5 font-display text-h1 leading-tight transition-colors group-hover:text-merah-terang">
+                {koleksi[0].judul}
+              </h3>
+              <p className="mt-5 text-body text-fg2">{koleksi[0].pengantarKuratorial}</p>
+              <p className="meta mt-auto pt-8">
+                {koleksi[0].karya.length} karya · {koleksi[0].seniman.length} seniman
+              </p>
+            </Link>
+          </Reveal>
+          {koleksi.slice(1).map((c, i) => (
+            <Reveal key={c.slug} delay={(i + 1) * 0.06}>
+              <Link href={`/koleksi/${c.slug}`} className="kartu group flex h-full flex-col p-7">
+                <p className="meta text-teal-terang">Koleksi {String(i + 2).padStart(2, '0')}</p>
+                <h3 className="mt-5 font-display text-h2 leading-tight transition-colors group-hover:text-merah-terang">
                   {c.judul}
                 </h3>
-                <p className={`mt-4 text-slate ${i === 0 ? 'text-body' : 'line-clamp-3 text-sm leading-relaxed'}`}>
+                <p className="mt-5 line-clamp-3 text-sm leading-relaxed text-fg2">
                   {c.pengantarKuratorial}
                 </p>
-                <p className="meta mt-auto pt-6">{c.karya.length} karya · {c.seniman.length} seniman</p>
+                <p className="meta mt-auto pt-8">{c.karya.length} karya · {c.seniman.length} seniman</p>
               </Link>
             </Reveal>
           ))}
@@ -152,16 +170,11 @@ export default function Beranda() {
       </section>
 
       {/* 6. Agenda terdekat. */}
-      <section className="shell py-20" aria-labelledby="agenda">
-        <Reveal>
-          <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
-            <div>
-              <p className="meta">Peristiwa</p>
-              <h2 id="agenda" className="mt-3 font-display text-h1">Dari kalender</h2>
-            </div>
-            <Link href="/kalender" className="tombol-garis">Kalender lengkap</Link>
-          </div>
-        </Reveal>
+      <section className="shell py-24" aria-labelledby="agenda">
+        <KepalaBagian
+          id="agenda" label="Peristiwa" judul="Dari kalender"
+          anak={<Link href="/kalender" className="tombol-garis">Kalender lengkap</Link>}
+        />
         <div className="grid gap-6 md:grid-cols-3">
           {agenda.map((a, i) => (
             <Reveal key={a.slug} delay={i * 0.06}>
@@ -170,7 +183,7 @@ export default function Beranda() {
           ))}
         </div>
         <Reveal>
-          <p className="mt-6 text-sm text-slate">
+          <p className="mt-8 max-w-prose text-sm text-fg2">
             Seluruh peristiwa dalam seed ini berstatus arsip. Acara lampau tidak dihapus —
             di situlah nilai jangka panjangnya.
           </p>
@@ -178,17 +191,12 @@ export default function Beranda() {
       </section>
 
       {/* 7. Artikel terbaru. */}
-      <section className="border-t border-line bg-surface py-20" aria-labelledby="artikel">
+      <section className="border-t border-line bg-panel2 py-24" aria-labelledby="artikel">
         <div className="shell">
-          <Reveal>
-            <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
-              <div>
-                <p className="meta">Bacaan</p>
-                <h2 id="artikel" className="mt-3 font-display text-h1">Studi kasus terbaru</h2>
-              </div>
-              <Link href="/artikel" className="tombol-garis">Semua artikel</Link>
-            </div>
-          </Reveal>
+          <KepalaBagian
+            id="artikel" label="Bacaan" judul="Studi kasus terbaru"
+            anak={<Link href="/artikel" className="tombol-garis">Semua artikel</Link>}
+          />
           <div className="grid gap-6 md:grid-cols-3">
             {tulisan.map((p, i) => (
               <Reveal key={p.slug} delay={i * 0.06}>
@@ -199,17 +207,21 @@ export default function Beranda() {
         </div>
       </section>
 
-      {/* 8. Ajakan kontribusi arsip. */}
-      <section className="bg-ink py-24 text-paper">
-        <div className="shell grid gap-10 lg:grid-cols-[1.2fr_1fr] lg:items-end">
+      {/**
+       * 8. Ajakan kontribusi arsip — satu-satunya band terang di seluruh situs.
+       * Halaman gelap sepanjang ini butuh tepat satu tempat yang meninggi, dan
+       * inilah satu-satunya tindakan yang diminta dari pengunjung.
+       */}
+      <section className="bg-kuning py-24 text-ink">
+        <div className="shell grid gap-12 lg:grid-cols-[1.2fr_1fr] lg:items-end">
           <Reveal>
-            <p className="font-mono text-meta uppercase tracking-[0.12em] text-kuning">
+            <p className="font-mono text-meta uppercase tracking-[0.12em] text-ink/70">
               Kontribusi arsip
             </p>
-            <h2 className="mt-5 max-w-[16ch] font-display text-h1">
+            <h2 className="mt-6 max-w-[14ch] font-display text-h1">
               Punya materi yang belum ada di sini?
             </h2>
-            <p className="mt-6 max-w-prose text-body text-paper/75">
+            <p className="mt-6 max-w-prose text-body text-ink/80">
               Seniman, kolektif, dan lembaga bisa mengajukan materi arsip. Pengajuan
               masuk sebagai draft dan diverifikasi lebih dulu — tidak langsung tayang.
             </p>
@@ -217,7 +229,7 @@ export default function Beranda() {
           <Reveal delay={0.08}>
             <Link
               href="/kontribusi"
-              className="inline-flex items-center gap-2 rounded-card bg-kuning px-6 py-4 font-mono text-meta uppercase tracking-[0.12em] text-ink transition-colors hover:bg-paper"
+              className="inline-flex items-center gap-2 rounded-kontrol bg-ink px-6 py-4 font-mono text-meta uppercase tracking-[0.12em] text-kuning transition-colors hover:bg-merah hover:text-ink"
             >
               Buka form pengajuan →
             </Link>

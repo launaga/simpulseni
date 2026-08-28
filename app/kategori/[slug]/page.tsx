@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { Reveal } from '@/components/Reveal';
+import { JaringSimpul } from '@/components/JaringSimpul';
 import { ScrollHorizontal } from '@/components/ScrollHorizontal';
 import { KartuKarya } from '@/components/Kartu';
 import { karya, kategori as semuaKategori } from '@/lib/data';
@@ -26,21 +27,12 @@ export default function HalamanKategori({ params }: { params: { slug: string } }
   return (
     <>
       <section className="relative overflow-hidden border-b border-line">
-        <div
-          aria-hidden
-          className="absolute inset-0 -z-10"
-          style={{
-            background:
-              'radial-gradient(880px 460px at 85% 8%, rgba(235,59,57,0.16), transparent 62%),' +
-              'radial-gradient(720px 420px at 6% 94%, rgba(1,152,166,0.18), transparent 60%),' +
-              'linear-gradient(180deg,#FFFFFF 0%,#F4F7F7 100%)',
-          }}
-        />
+        <JaringSimpul className="pointer-events-none absolute inset-0 -z-10 h-full w-full opacity-50" />
         <div className="shell py-24 md:py-32">
           <Reveal><p className="meta">Kategori {String(k.urutan).padStart(2, '0')}</p></Reveal>
           <Reveal delay={0.06}><h1 className="mt-6 font-display text-display">{k.nama}</h1></Reveal>
           <Reveal delay={0.12}>
-            <p className="mt-8 max-w-prose text-body text-slate">{k.deskripsi}</p>
+            <p className="mt-8 max-w-prose text-body text-fg2">{k.deskripsi}</p>
           </Reveal>
         </div>
       </section>
@@ -48,9 +40,9 @@ export default function HalamanKategori({ params }: { params: { slug: string } }
       <nav aria-label="Subkategori" className="border-b border-line">
         <div className="shell flex flex-wrap gap-3 py-5">
           {k.subkategori.map((s) => (
-            <a key={s.slug} href={`#${s.slug}`} className="chip hover:border-ink">{s.nama}</a>
+            <a key={s.slug} href={`#${s.slug}`} className="chip hover:border-fg">{s.nama}</a>
           ))}
-          <Link href={`/karya?kategori=${k.slug}`} className="meta ml-auto underline underline-offset-4 hover:text-merah-deep">
+          <Link href={`/karya?kategori=${k.slug}`} className="meta ml-auto underline underline-offset-4 hover:text-merah-terang">
             Buka di direktori terfilter →
           </Link>
         </div>
@@ -71,7 +63,7 @@ export default function HalamanKategori({ params }: { params: { slug: string } }
                 {isi.map((w) => <KartuKarya key={w.slug} karya={w} />)}
               </ScrollHorizontal>
             ) : (
-              <p className="rounded-card border border-dashed border-line p-8 text-body text-slate">
+              <p className="rounded-card border border-dashed border-line p-8 text-body text-fg2">
                 Belum ada entri {sub.nama.toLowerCase()} di arsip. Subkategori ini menunggu
                 kontribusi — kekosongannya ditampilkan, bukan disembunyikan.
               </p>

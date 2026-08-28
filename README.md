@@ -18,6 +18,9 @@ npm run build   # 157 halaman statis
 Next.js 14 (App Router) · TypeScript · Tailwind CSS · Framer Motion ·
 seed data lokal TypeScript · OG image otomatis via `next/og`.
 
+Tipografi: **Bricolage Grotesque** (display) · **Newsreader** (teks) ·
+**IBM Plex Mono** (meta), seluruhnya self-host lewat `next/font`.
+
 ## Dua mode
 
 Aturan paling penting dari brief, dan ditegakkan di kode:
@@ -30,11 +33,19 @@ Aturan paling penting dari brief, dan ditegakkan di kode:
 
 ## Palet brand
 
-`#EB3B39` merah · `#0198A6` teal · `#FFBC00` kuning · `#FFFFFF` paper · `#001E21` ink
+`#EB3B39` merah · `#0198A6` teal · `#FFBC00` kuning · `#FFFFFF` paper · `#001214` ink
 
-Dua turunan gelap — `merah-deep #B62825` dan `teal-deep #016A74` — dipakai
-khusus untuk teks dan tautan agar lolos kontras WCAG AA di atas putih. Warna
-brand aslinya tetap dipakai untuk elemen besar dan non-teks.
+Situs bekerja **gelap lebih dulu**: ink adalah tanah halaman, bukan hanya warna
+teks. Permukaan naik lewat `panel #05262A` dan `panel2 #031E22`; teks memakai
+`fg #EAF4F4` dan `fg2 #8CACAE`, pembatas `line #123A3F`.
+
+Dua turunan terang — `merah-terang #FF6A62` dan `teal-terang #2FC3D2` — dipakai
+khusus untuk teks dan tautan agar lolos kontras WCAG AA di atas ink; warna brand
+aslinya terlalu gelap untuk teks kecil di latar gelap. Warna brand aslinya tetap
+dipakai untuk elemen besar dan non-teks.
+
+Satu-satunya band terang di seluruh situs adalah ajakan kontribusi di beranda —
+halaman gelap sepanjang itu butuh tepat satu tempat yang meninggi.
 
 ## Logo
 
@@ -51,9 +62,11 @@ selama berkasnya belum ada.
   orang nyata melanggar guardrail. Halaman profil menampilkan empty state yang
   didesain, bukan kutipan karangan.
 - Tidak ada gambar yang mengaku sebagai dokumentasi karya seniman nyata, dan tidak
-  ada wajah hasil generate. Slot karya memakai `PlaceholderKarya` — gradien
-  deterministik dari hash judul + nomor inventaris + label
-  `DOKUMENTASI BELUM TERSEDIA`. Potret memakai monogram tipografis.
+  ada wajah hasil generate. Slot karya memakai `PlaceholderKarya` — figur simpul
+  (node + benang) yang posisinya deterministik dari hash judul, plus nomor
+  inventaris dan label `DOKUMENTASI BELUM TERSEDIA`, jadi tiap karya punya tanda
+  tangan visual tetap sementara direktori tetap terbaca satu keluarga. Potret
+  memakai monogram tipografis.
 - Entri dengan konflik antar sumber (Museum MACAN, Galeria Sophilia, tahun berdiri
   Jakarta Biennale) **ditandai**, bukan diputuskan diam-diam.
 

@@ -24,7 +24,7 @@ export function TombolBagikan({ judul, path }: { judul: string; path: string }) 
   return (
     <div className="flex items-center gap-4">
       <button type="button" onClick={bagikan} className="tombol">Bagikan halaman</button>
-      <span role="status" aria-live="polite" className="meta text-teal-deep">{pesan}</span>
+      <span role="status" aria-live="polite" className="meta text-teal-terang">{pesan}</span>
     </div>
   );
 }
