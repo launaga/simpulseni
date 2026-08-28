@@ -16,11 +16,11 @@ export function PenandaVerifikasi({
   status, catatan,
 }: { status: Ruang['statusVerifikasiData']; catatan?: string }) {
   const t = TEKS[status];
-  const nada = status === 'terverifikasi' ? 'border-teal bg-teal/5' : 'border-merah bg-merah/5';
+  const nada = status === 'terverifikasi' ? 'border-teal bg-teal/10' : 'border-merah bg-merah/10';
   return (
     <div className={`rounded-card border-l-2 ${nada} p-4`}>
-      <p className="meta text-ink">{t.label}</p>
-      <p className="mt-2 text-sm leading-relaxed text-slate">{catatan ?? t.jelas}</p>
+      <p className="meta text-fg">{t.label}</p>
+      <p className="mt-2 text-sm leading-relaxed text-fg2">{catatan ?? t.jelas}</p>
     </div>
   );
 }

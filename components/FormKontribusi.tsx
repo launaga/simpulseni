@@ -11,13 +11,13 @@ export function FormKontribusi() {
 
   if (terkirim) {
     return (
-      <div className="rounded-card border-l-2 border-teal bg-teal/5 p-8">
+      <div className="rounded-card border-l-2 border-teal bg-teal/10 p-8">
         <h2 className="font-display text-h2">Pengajuan tercatat sebagai draft</h2>
-        <p className="mt-4 max-w-prose text-body text-slate">
+        <p className="mt-4 max-w-prose text-body text-fg2">
           Dalam sistem sesungguhnya, pengajuan masuk ke CMS berstatus draft dan
           diverifikasi tim arsip sebelum tayang — tidak pernah langsung publish.
         </p>
-        <p className="mt-4 max-w-prose text-sm text-slate">
+        <p className="mt-4 max-w-prose text-sm text-fg2">
           Ini konsep spekulatif: tidak ada data yang dikirim ke mana pun.
         </p>
         <button type="button" onClick={() => setTerkirim(false)} className="tombol-garis mt-6">
@@ -33,26 +33,26 @@ export function FormKontribusi() {
       className="max-w-2xl space-y-8"
     >
       <fieldset className="space-y-5 border-t border-line pt-6">
-        <legend className="meta text-ink">Identitas</legend>
+        <legend className="meta text-fg">Identitas</legend>
         <Field id="nama" label="Nama seniman / kolektif / lembaga" required />
         <Field id="email" label="Email" type="email" required />
         <Field id="disiplin" label="Disiplin" placeholder="Lukisan, instalasi, tari…" required />
       </fieldset>
 
       <fieldset className="space-y-5 border-t border-line pt-6">
-        <legend className="meta text-ink">Materi</legend>
+        <legend className="meta text-fg">Materi</legend>
         <Field id="tautan" label="Tautan materi" type="url" placeholder="Drive, situs, portofolio" required />
         <div>
-          <label htmlFor="catatan" className="meta text-ink">Catatan untuk tim arsip</label>
+          <label htmlFor="catatan" className="meta text-fg">Catatan untuk tim arsip</label>
           <textarea
             id="catatan" name="catatan" rows={5}
-            className="mt-2 w-full rounded-card border border-line bg-paper px-3 py-2 text-body"
+            className="mt-2 w-full rounded-card border border-line bg-panel px-3 py-2 text-body"
           />
         </div>
       </fieldset>
 
       <fieldset className="space-y-4 border-t border-line pt-6">
-        <legend className="meta text-ink">Pernyataan hak</legend>
+        <legend className="meta text-fg">Pernyataan hak</legend>
         <label className="flex gap-3 text-sm leading-relaxed">
           <input type="checkbox" required className="mt-1 h-4 w-4 shrink-0 accent-[#EB3B39]" />
           <span>
@@ -78,12 +78,12 @@ function Field({
 }: { id: string; label: string; type?: string; required?: boolean; placeholder?: string }) {
   return (
     <div>
-      <label htmlFor={id} className="meta text-ink">
-        {label} {required && <span className="text-merah-deep">*</span>}
+      <label htmlFor={id} className="meta text-fg">
+        {label} {required && <span className="text-merah-terang">*</span>}
       </label>
       <input
         id={id} name={id} type={type} required={required} placeholder={placeholder}
-        className="mt-2 w-full rounded-card border border-line bg-paper px-3 py-2 text-body"
+        className="mt-2 w-full rounded-card border border-line bg-panel px-3 py-2 text-body"
       />
     </div>
   );

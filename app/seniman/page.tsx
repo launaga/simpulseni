@@ -15,7 +15,7 @@ export default function HalamanSeniman() {
         <div className="shell py-16">
           <p className="meta">Mode arsip</p>
           <h1 className="mt-4 font-display text-h1">Direktori seniman</h1>
-          <p className="mt-5 max-w-prose text-body text-slate">
+          <p className="mt-5 max-w-prose text-body text-fg2">
             Jalur peneliti: tanpa animasi, bisa dipindai mata, state filter tercermin di URL
             sehingga hasil pencarianmu bisa ditautkan dan disitasi.
           </p>

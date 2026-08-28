@@ -63,12 +63,12 @@ export function DirektoriKarya({
     <div className="shell grid gap-10 py-12 lg:grid-cols-[240px_1fr]">
       <RailFilter>
         <div>
-          <label htmlFor="q-karya" className="meta text-ink">Judul / seniman</label>
+          <label htmlFor="q-karya" className="meta text-fg">Judul / seniman</label>
           <input
             id="q-karya" type="search" defaultValue={q}
             onChange={(e) => set('q', e.target.value)}
             placeholder="Cari judul karya"
-            className="mt-3 w-full rounded-card border border-line bg-paper px-3 py-2 text-sm"
+            className="mt-3 w-full rounded-card border border-line bg-panel px-3 py-2 text-sm"
           />
         </div>
         <GrupFilter
@@ -94,7 +94,7 @@ export function DirektoriKarya({
             <label htmlFor="sort-karya" className="meta">Urutkan</label>
             <select
               id="sort-karya" value={sort} onChange={(e) => set('sort', e.target.value)}
-              className="rounded-card border border-line bg-paper px-3 py-2 font-mono text-meta uppercase tracking-[0.12em]"
+              className="rounded-card border border-line bg-panel px-3 py-2 font-mono text-meta uppercase tracking-[0.12em]"
             >
               <option value="az">A–Z</option>
               <option value="kronologis">Kronologis</option>
@@ -107,7 +107,7 @@ export function DirektoriKarya({
         <div className="mb-6"><ChipAktif chips={chips} onHapus={toggle} onBersihkan={bersihkan} /></div>
 
         {hasil.length === 0 ? (
-          <p className="rounded-card border border-dashed border-line p-8 text-body text-slate">
+          <p className="rounded-card border border-dashed border-line p-8 text-body text-fg2">
             Tidak ada entri yang cocok. Longgarkan filter, atau{' '}
             <Link href="/cari" className="tautan">cari di seluruh arsip</Link>.
           </p>
@@ -116,7 +116,7 @@ export function DirektoriKarya({
             <table className="w-full border-collapse text-left font-mono text-sm">
               <caption className="sr-only">Direktori karya</caption>
               <thead>
-                <tr className="border-b border-ink">
+                <tr className="border-b border-fg">
                   <th scope="col" className="py-2.5 pr-4 text-meta uppercase tracking-[0.12em]">Judul</th>
                   <th scope="col" className="py-2.5 pr-4 text-meta uppercase tracking-[0.12em]">Seniman</th>
                   <th scope="col" className="py-2.5 pr-4 text-meta uppercase tracking-[0.12em]">Tahun</th>
@@ -126,16 +126,16 @@ export function DirektoriKarya({
               </thead>
               <tbody>
                 {hasil.map((w) => (
-                  <tr key={w.slug} className="border-b border-line hover:bg-surface">
+                  <tr key={w.slug} className="border-b border-line hover:bg-panel">
                     <td className="py-2.5 pr-4">
                       <Link href={`/karya/${w.slug}`} className="tautan">{w.judul}</Link>
                     </td>
-                    <td className="py-2.5 pr-4 text-slate">
+                    <td className="py-2.5 pr-4 text-fg2">
                       {w.seniman.map((s) => namaSeniman.get(s) ?? s).join(', ')}
                     </td>
-                    <td className="py-2.5 pr-4 text-slate">{w.tahun ?? '—'}</td>
-                    <td className="py-2.5 pr-4 text-slate">{w.medium ?? '—'}</td>
-                    <td className="py-2.5 text-slate">{labelKat.get(w.kategori) ?? w.kategori}</td>
+                    <td className="py-2.5 pr-4 text-fg2">{w.tahun ?? '—'}</td>
+                    <td className="py-2.5 pr-4 text-fg2">{w.medium ?? '—'}</td>
+                    <td className="py-2.5 text-fg2">{labelKat.get(w.kategori) ?? w.kategori}</td>
                   </tr>
                 ))}
               </tbody>
@@ -147,7 +147,7 @@ export function DirektoriKarya({
           </div>
         )}
 
-        <p className="mt-10 text-sm text-slate">
+        <p className="mt-10 text-sm text-fg2">
           Catatan arsip: seluruh {karya.length} entri berstatus{' '}
           <span className="font-mono">dokumentasi belum tersedia</span> — reproduksi karya
           memerlukan lisensi yang belum diverifikasi.{' '}

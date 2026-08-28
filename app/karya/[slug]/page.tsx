@@ -62,7 +62,7 @@ export default function DetailKarya({ params }: { params: { slug: string } }) {
 
       <div className="shell py-12">
         <nav aria-label="Remah roti" className="meta">
-          <Link href="/karya" className="hover:text-merah-deep">Karya</Link>
+          <Link href="/karya" className="hover:text-merah-terang">Karya</Link>
           <span aria-hidden className="mx-2">/</span>
           <span>{w.judul}</span>
         </nav>
@@ -72,7 +72,7 @@ export default function DetailKarya({ params }: { params: { slug: string } }) {
           <Reveal>
             <figure>
               <PlaceholderKarya judul={w.judul} ukuran="lg" />
-              <figcaption className="mt-4 text-sm leading-relaxed text-slate">
+              <figcaption className="mt-4 text-sm leading-relaxed text-fg2">
                 Dokumentasi karya ini belum tersedia di arsip. Gambar di atas adalah
                 penanda prosedural yang dihasilkan dari judul karya — bukan reproduksi,
                 dan bukan representasi visual karya yang sebenarnya.
@@ -93,7 +93,7 @@ export default function DetailKarya({ params }: { params: { slug: string } }) {
                   ))}
                 </p>
               )}
-              {w.deskripsi && <p className="mt-6 text-body text-slate">{w.deskripsi}</p>}
+              {w.deskripsi && <p className="mt-6 text-body text-fg2">{w.deskripsi}</p>}
 
               <dl className="mt-8 border-t border-line">
                 {[
@@ -108,7 +108,7 @@ export default function DetailKarya({ params }: { params: { slug: string } }) {
                 ].map(([label, nilai]) => (
                   <div key={label} className="grid grid-cols-[9rem_1fr] gap-4 border-b border-line py-3">
                     <dt className="meta">{label}</dt>
-                    <dd className="font-mono text-sm">{nilai || <span className="text-slate">Belum tercatat</span>}</dd>
+                    <dd className="font-mono text-sm">{nilai || <span className="text-fg2">Belum tercatat</span>}</dd>
                   </div>
                 ))}
               </dl>
@@ -116,7 +116,7 @@ export default function DetailKarya({ params }: { params: { slug: string } }) {
               {w.tag.length > 0 && (
                 <div className="mt-6 flex flex-wrap gap-2">
                   {w.tag.map((t) => (
-                    <Link key={t} href={`/tag/${t}`} className="chip hover:border-ink">#{t}</Link>
+                    <Link key={t} href={`/tag/${t}`} className="chip hover:border-fg">#{t}</Link>
                   ))}
                 </div>
               )}
@@ -139,7 +139,7 @@ export default function DetailKarya({ params }: { params: { slug: string } }) {
       )}
 
       {serupa.length > 0 && (
-        <section className="border-t border-line bg-surface py-16" aria-labelledby="karya-serupa">
+        <section className="border-t border-line bg-panel2 py-16" aria-labelledby="karya-serupa">
           <div className="shell">
             <h2 id="karya-serupa" className="font-display text-h2">Karya serupa</h2>
             <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
@@ -151,7 +151,7 @@ export default function DetailKarya({ params }: { params: { slug: string } }) {
 
       {dalamKoleksi.length > 0 && (
         <section className="shell border-t border-line py-12">
-          <h2 className="meta text-ink">Koleksi terkait</h2>
+          <h2 className="meta text-fg">Koleksi terkait</h2>
           <ul className="mt-4 space-y-2">
             {dalamKoleksi.map((c) => (
               <li key={c.slug}><Link href={`/koleksi/${c.slug}`} className="tautan">{c.judul}</Link></li>

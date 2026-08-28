@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { Reveal } from '@/components/Reveal';
+import { JaringSimpul } from '@/components/JaringSimpul';
 import { ScrollHorizontal } from '@/components/ScrollHorizontal';
 import { KartuSeniman } from '@/components/Kartu';
 import { PlaceholderKarya } from '@/components/PlaceholderKarya';
@@ -65,20 +66,11 @@ export default function ProfilSeniman({ params }: { params: { slug: string } }) 
 
       {/* 1. Hero — nama besar, latar atmosferik. */}
       <section className="relative overflow-hidden border-b border-line">
-        <div
-          aria-hidden
-          className="absolute inset-0 -z-10"
-          style={{
-            background:
-              'radial-gradient(900px 460px at 82% 6%, rgba(255,188,0,0.18), transparent 60%),' +
-              'radial-gradient(760px 420px at 4% 96%, rgba(1,152,166,0.16), transparent 62%),' +
-              'linear-gradient(180deg,#FFFFFF 0%,#F4F7F7 100%)',
-          }}
-        />
+        <JaringSimpul className="pointer-events-none absolute inset-0 -z-10 h-full w-full opacity-50" />
         <div className="shell py-20 md:py-28">
           <Reveal>
             <nav aria-label="Remah roti" className="meta">
-              <Link href="/seniman" className="hover:text-merah-deep">Seniman</Link>
+              <Link href="/seniman" className="hover:text-merah-terang">Seniman</Link>
               <span aria-hidden className="mx-2">/</span>
               <span>{s.nama}</span>
             </nav>
@@ -88,7 +80,7 @@ export default function ProfilSeniman({ params }: { params: { slug: string } }) 
           </Reveal>
           {s.namaAlias && s.namaAlias.length > 0 && (
             <Reveal delay={0.09}>
-              <p className="mt-3 text-body italic text-slate">juga dikenal sebagai {s.namaAlias.join(', ')}</p>
+              <p className="mt-3 text-body italic text-fg2">juga dikenal sebagai {s.namaAlias.join(', ')}</p>
             </Reveal>
           )}
           <Reveal delay={0.12}>
@@ -126,11 +118,11 @@ export default function ProfilSeniman({ params }: { params: { slug: string } }) 
               {s.artistStatement}
             </blockquote>
           ) : (
-            <div className="mt-8 max-w-prose rounded-card border border-dashed border-line bg-surface p-8">
-              <p className="font-display text-h2 leading-tight text-slate">
+            <div className="mt-8 max-w-prose rounded-card border border-dashed border-line bg-panel2 p-8">
+              <p className="font-display text-h2 leading-tight text-fg2">
                 Pernyataan seniman belum diserahkan ke arsip.
               </p>
-              <p className="mt-5 text-sm leading-relaxed text-slate">
+              <p className="mt-5 text-sm leading-relaxed text-fg2">
                 Simpul Seni tidak menuliskan pernyataan atas nama siapa pun. Field ini
                 terisi hanya bila senimannya sendiri, ahli waris, atau lembaga yang
                 mewakilinya menyerahkannya lewat{' '}
@@ -139,14 +131,14 @@ export default function ProfilSeniman({ params }: { params: { slug: string } }) 
             </div>
           )}
           {s.bioSingkat && (
-            <p className="mt-10 max-w-prose text-body text-slate">{s.bioSingkat}</p>
+            <p className="mt-10 max-w-prose text-body text-fg2">{s.bioSingkat}</p>
           )}
-          {s.bioPanjang && <p className="mt-5 max-w-prose text-body text-slate">{s.bioPanjang}</p>}
+          {s.bioPanjang && <p className="mt-5 max-w-prose text-body text-fg2">{s.bioPanjang}</p>}
         </Reveal>
       </section>
 
       {/* 3. Karya — scroll horizontal besar. Ini panggungnya. */}
-      <section className="border-y border-line bg-surface py-20" aria-labelledby="karya">
+      <section className="border-y border-line bg-panel2 py-20" aria-labelledby="karya">
         <div className="shell">
           <Reveal>
             <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
@@ -166,21 +158,21 @@ export default function ProfilSeniman({ params }: { params: { slug: string } }) 
                     <PlaceholderKarya judul={w.judul} ukuran="lg" />
                   </div>
                   <div className="p-6">
-                    <h3 className="font-display text-h2 leading-tight group-hover:text-merah-deep">{w.judul}</h3>
+                    <h3 className="font-display text-h2 leading-tight group-hover:text-merah-terang">{w.judul}</h3>
                     <p className="meta mt-4">
                       {tahunTampil(w.tahun, w.tahunPerkiraan)}
                       {w.medium ? ` · ${w.medium}` : ''}
                       {w.dimensi ? ` · ${w.dimensi}` : ''}
                     </p>
                     {w.deskripsi && (
-                      <p className="mt-4 max-w-prose text-sm leading-relaxed text-slate">{w.deskripsi}</p>
+                      <p className="mt-4 max-w-prose text-sm leading-relaxed text-fg2">{w.deskripsi}</p>
                     )}
                   </div>
                 </Link>
               ))}
             </ScrollHorizontal>
           ) : (
-            <p className="max-w-prose rounded-card border border-dashed border-line bg-paper p-8 text-body text-slate">
+            <p className="max-w-prose rounded-card border border-dashed border-line bg-panel p-8 text-body text-fg2">
               Belum ada karya {s.nama} yang tercatat di arsip ini. Kekosongan ini nyata,
               bukan penyaringan.
             </p>
@@ -225,64 +217,64 @@ export default function ProfilSeniman({ params }: { params: { slug: string } }) 
 
         <div className="mt-10 grid gap-12 lg:grid-cols-2">
           <div>
-            <h3 className="meta text-ink">Pameran</h3>
+            <h3 className="meta text-fg">Pameran</h3>
             {s.cvPameran.length > 0 ? (
               <table className="mt-4 w-full border-collapse text-left font-mono text-sm">
                 <caption className="sr-only">Riwayat pameran {s.nama}</caption>
                 <thead>
                   <tr className="border-b border-line">
-                    <th scope="col" className="w-20 py-2 text-meta uppercase tracking-[0.12em] text-slate">Tahun</th>
-                    <th scope="col" className="py-2 text-meta uppercase tracking-[0.12em] text-slate">Judul / tempat</th>
+                    <th scope="col" className="w-20 py-2 text-meta uppercase tracking-[0.12em] text-fg2">Tahun</th>
+                    <th scope="col" className="py-2 text-meta uppercase tracking-[0.12em] text-fg2">Judul / tempat</th>
                   </tr>
                 </thead>
                 <tbody>
                   {s.cvPameran.map((c, i) => (
                     <tr key={i} className="border-b border-line align-top">
-                      <td className="py-3 text-slate">{c.tahun ?? '—'}</td>
+                      <td className="py-3 text-fg2">{c.tahun ?? '—'}</td>
                       <td className="py-3">
                         {c.judul}
-                        {c.tempat && <span className="block text-slate">{c.tempat}</span>}
+                        {c.tempat && <span className="block text-fg2">{c.tempat}</span>}
                       </td>
                     </tr>
                   ))}
                 </tbody>
               </table>
             ) : (
-              <p className="mt-4 text-sm text-slate">Belum tercatat di arsip.</p>
+              <p className="mt-4 text-sm text-fg2">Belum tercatat di arsip.</p>
             )}
           </div>
 
           <div className="space-y-10">
             <div>
-              <h3 className="meta text-ink">Penghargaan</h3>
+              <h3 className="meta text-fg">Penghargaan</h3>
               {s.penghargaan.length > 0 ? (
                 <ul className="mt-4 space-y-2 font-mono text-sm">
                   {s.penghargaan.map((p, i) => (
                     <li key={i} className="border-b border-line py-2">
-                      <span className="text-slate">{p.tahun ?? '—'}</span> · {p.judul}
+                      <span className="text-fg2">{p.tahun ?? '—'}</span> · {p.judul}
                     </li>
                   ))}
                 </ul>
               ) : (
-                <p className="mt-4 text-sm text-slate">Belum tercatat di arsip.</p>
+                <p className="mt-4 text-sm text-fg2">Belum tercatat di arsip.</p>
               )}
             </div>
 
             <div>
-              <h3 className="meta text-ink">Representasi galeri</h3>
+              <h3 className="meta text-fg">Representasi galeri</h3>
               <p className="mt-4 font-mono text-sm">
-                {s.representasiGaleri ?? <span className="text-slate">Belum tercatat di arsip.</span>}
+                {s.representasiGaleri ?? <span className="text-fg2">Belum tercatat di arsip.</span>}
               </p>
             </div>
 
             {s.anggota && s.anggota.length > 0 && (
               <div>
-                <h3 className="meta text-ink">Anggota kolektif</h3>
+                <h3 className="meta text-fg">Anggota kolektif</h3>
                 <ul className="mt-4 space-y-2 font-mono text-sm">
                   {s.anggota.map((a) => (
                     <li key={a.nama} className="border-b border-line py-2">
                       {a.nama}
-                      {a.catatan && <span className="block text-slate">{a.catatan}</span>}
+                      {a.catatan && <span className="block text-fg2">{a.catatan}</span>}
                     </li>
                   ))}
                 </ul>
@@ -295,14 +287,14 @@ export default function ProfilSeniman({ params }: { params: { slug: string } }) 
       {/* 6. Acara yang diikuti. */}
       {acara.length > 0 && (
         <section className="shell py-12" aria-labelledby="acara-seniman">
-          <h2 id="acara-seniman" className="meta text-ink">Acara yang diikuti</h2>
+          <h2 id="acara-seniman" className="meta text-fg">Acara yang diikuti</h2>
           <ul className="mt-4 space-y-2">
             {acara.map((a) => (
               <li key={a.slug}>
                 <Link href={`/kalender/${a.slug}`} className="tautan">
                   {a.nama}
                 </Link>
-                <span className="ml-2 font-mono text-sm text-slate">
+                <span className="ml-2 font-mono text-sm text-fg2">
                   {rentangTanggal(a.tanggalMulai, a.tanggalSelesai, a.tahun)}
                 </span>
               </li>
@@ -325,7 +317,7 @@ export default function ProfilSeniman({ params }: { params: { slug: string } }) 
                 ))}
               </ul>
             ) : (
-              <p className="mt-3 text-sm text-slate">Belum ada tautan eksternal di arsip.</p>
+              <p className="mt-3 text-sm text-fg2">Belum ada tautan eksternal di arsip.</p>
             )}
           </div>
           <TombolBagikan judul={s.nama} path={`/seniman/${s.slug}`} />
@@ -334,7 +326,7 @@ export default function ProfilSeniman({ params }: { params: { slug: string } }) 
 
       {/* 8. Seniman terkait. */}
       {terkait.length > 0 && (
-        <section className="border-t border-line bg-surface py-20" aria-labelledby="terkait">
+        <section className="border-t border-line bg-panel2 py-20" aria-labelledby="terkait">
           <div className="shell">
             <p className="meta">Disiplin beririsan</p>
             <h2 id="terkait" className="mt-3 font-display text-h1">Seniman terkait</h2>

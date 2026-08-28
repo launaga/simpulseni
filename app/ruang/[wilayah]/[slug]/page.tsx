@@ -44,9 +44,9 @@ export default function DetailRuang({ params }: { params: { wilayah: string; slu
       <header className="border-b border-line">
         <div className="shell py-16">
           <nav aria-label="Remah roti" className="meta">
-            <Link href="/ruang" className="hover:text-merah-deep">Ruang Seni</Link>
+            <Link href="/ruang" className="hover:text-merah-terang">Ruang Seni</Link>
             <span aria-hidden className="mx-2">/</span>
-            <Link href={`/ruang/${r.wilayah}`} className="hover:text-merah-deep">{labelWilayah[r.wilayah]}</Link>
+            <Link href={`/ruang/${r.wilayah}`} className="hover:text-merah-terang">{labelWilayah[r.wilayah]}</Link>
           </nav>
           <h1 className="mt-6 font-display text-display">{r.nama}</h1>
           <p className="meta mt-6">{labelJenisRuang[r.jenisRuang]}</p>
@@ -68,7 +68,7 @@ export default function DetailRuang({ params }: { params: { wilayah: string; slu
                 {mendatang.map((a) => <KartuAcara key={a.slug} acara={a} />)}
               </div>
             ) : (
-              <p className="mt-4 text-body text-slate">Belum ada acara mendatang yang tercatat.</p>
+              <p className="mt-4 text-body text-fg2">Belum ada acara mendatang yang tercatat.</p>
             )}
           </section>
 
@@ -79,12 +79,12 @@ export default function DetailRuang({ params }: { params: { wilayah: string; slu
                 {arsip.map((a) => (
                   <li key={a.slug} className="border-b border-line py-4">
                     <Link href={`/kalender/${a.slug}`} className="tautan">{a.nama}</Link>
-                    <span className="ml-3 font-mono text-sm text-slate">{a.tahun}</span>
+                    <span className="ml-3 font-mono text-sm text-fg2">{a.tahun}</span>
                   </li>
                 ))}
               </ul>
             ) : (
-              <p className="mt-4 text-body text-slate">
+              <p className="mt-4 text-body text-fg2">
                 Belum ada peristiwa di ruang ini yang tercatat di arsip.
               </p>
             )}
@@ -105,7 +105,7 @@ export default function DetailRuang({ params }: { params: { wilayah: string; slu
             ].map(([label, nilai]) => (
               <div key={label} className="grid grid-cols-[8.5rem_1fr] gap-4 border-b border-line py-3">
                 <dt className="meta">{label}</dt>
-                <dd className="font-mono text-sm">{nilai || <span className="text-slate">Belum tercatat</span>}</dd>
+                <dd className="font-mono text-sm">{nilai || <span className="text-fg2">Belum tercatat</span>}</dd>
               </div>
             ))}
           </dl>

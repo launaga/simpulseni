@@ -32,7 +32,7 @@ export default function HalamanWilayah({ params }: { params: { wilayah: string }
       <header className="border-b border-line">
         <div className="shell py-16">
           <nav aria-label="Remah roti" className="meta">
-            <Link href="/ruang" className="hover:text-merah-deep">Ruang Seni</Link>
+            <Link href="/ruang" className="hover:text-merah-terang">Ruang Seni</Link>
             <span aria-hidden className="mx-2">/</span>
             <span>{labelWilayah[w]}</span>
           </nav>
@@ -47,7 +47,7 @@ export default function HalamanWilayah({ params }: { params: { wilayah: string }
             {daftar.map((r) => <KartuRuang key={r.slug} ruang={r} />)}
           </div>
         ) : (
-          <p className="rounded-card border border-dashed border-line p-8 text-body text-slate">
+          <p className="rounded-card border border-dashed border-line p-8 text-body text-fg2">
             Belum ada ruang seni yang tercatat di wilayah ini.
           </p>
         )}

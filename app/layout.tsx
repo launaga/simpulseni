@@ -1,24 +1,26 @@
-import type { Metadata } from 'next';
-import { IBM_Plex_Mono, Inter, Playfair_Display } from 'next/font/google';
+import type { Metadata, Viewport } from 'next';
+import { Bricolage_Grotesque, IBM_Plex_Mono, Newsreader } from 'next/font/google';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import './globals.css';
 
 /**
  * Font di-self-host lewat next/font (diunduh saat build, disajikan dari origin
- * sendiri). Sebelumnya dipakai <link> ke fonts.googleapis.com — stylesheet
- * pihak ketiga yang render-blocking di <head> membuat hidrasi React menggantung
- * selama request itu belum tuntas, sehingga seluruh interaktivitas halaman
- * bergantung pada ketersediaan host eksternal. Self-host menghapus dependensi
- * itu sekaligus menghilangkan satu round-trip dari jalur LCP.
+ * sendiri) — menghapus dependensi render-blocking ke host eksternal di jalur LCP.
+ *
+ * Pasangannya diganti pada redesign: Playfair Display + Inter adalah kombinasi
+ * paling default yang ada dan membuat halaman terbaca generik. Bricolage
+ * Grotesque punya lebar dan kontras yang khas pada ukuran besar — di situs yang
+ * belum punya satu pun foto karya, tipografi harus jadi gambarnya. Newsreader
+ * memegang teks panjang: serif layar yang nyaman dibaca di latar gelap.
  */
-const display = Playfair_Display({
-  subsets: ['latin'], weight: ['500', '600', '700'],
+const display = Bricolage_Grotesque({
+  subsets: ['latin'],
   variable: '--font-display', display: 'swap', fallback: ['Georgia', 'serif'],
 });
-const sans = Inter({
-  subsets: ['latin'], weight: ['400', '500', '600'],
-  variable: '--font-sans', display: 'swap', fallback: ['system-ui', 'sans-serif'],
+const sans = Newsreader({
+  subsets: ['latin'],
+  variable: '--font-sans', display: 'swap', fallback: ['Georgia', 'serif'],
 });
 const mono = IBM_Plex_Mono({
   subsets: ['latin'], weight: ['400', '500'],
@@ -36,6 +38,8 @@ export const metadata: Metadata = {
   openGraph: { type: 'website', locale: 'id_ID', siteName: 'Simpul Seni' },
   robots: { index: true, follow: true },
 };
+
+export const viewport: Viewport = { themeColor: '#001214' };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

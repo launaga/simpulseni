@@ -17,7 +17,7 @@ export default function HubRuang() {
         <div className="shell py-16">
           <p className="meta">Geografi</p>
           <h1 className="mt-4 font-display text-h1">Ruang seni Jakarta</h1>
-          <p className="mt-5 max-w-prose text-body text-slate">
+          <p className="mt-5 max-w-prose text-body text-fg2">
             Lima wilayah kota administrasi. Kabupaten Kepulauan Seribu dikeluarkan
             karena aktivitas seninya minim dan akan menjadi halaman kosong.
           </p>
@@ -28,7 +28,7 @@ export default function HubRuang() {
         <PetaJakarta jumlah={jumlah} />
       </section>
 
-      <section className="border-t border-line bg-surface py-16" aria-labelledby="semua-ruang">
+      <section className="border-t border-line bg-panel2 py-16" aria-labelledby="semua-ruang">
         <div className="shell">
           <h2 id="semua-ruang" className="font-display text-h1">Semua ruang</h2>
           <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
